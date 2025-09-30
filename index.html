@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>School Activities & Declarations</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;600&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Poppins', sans-serif; background: #f4f6f9; color: #333; }
+
+    header { background: #2c3e50; color: #fff; padding: 1.5rem; text-align: center; }
+    header h1 { font-size: 2rem; }
+    header p { font-size: 1rem; font-weight: 300; }
+
+    main { display: grid; grid-template-columns: 2fr 1fr; gap: 2rem; padding: 2rem; }
+
+    section { background: #fff; border-radius: 10px; padding: 1.5rem; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+    section h2 { margin-bottom: 1rem; color: #2c3e50; font-size: 1.5rem; }
+
+    .activities-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1rem; }
+    .card { border-radius: 10px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.1); background: #fff; }
+    .card img, .card video { width: 100%; display: block; }
+    .card-body { padding: 0.75rem; }
+    .card-body h3 { margin-bottom: 0.5rem; }
+    .card-body p { font-size: 0.9rem; color: #555; }
+
+    ul { list-style: none; }
+    li { margin-bottom: 0.75rem; padding: 0.5rem; background: #f9f9f9; border-radius: 6px; transition: background 0.3s; }
+    li:hover { background: #eaeaea; }
+
+    canvas { max-width: 100%; }
+
+    footer { text-align: center; padding: 1rem; background: #2c3e50; color: #fff; margin-top: 2rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>School Activities & Declarations</h1>
+    <p>Explore our school events and stay updated with announcements</p>
+  </header>
+
+  <main>
+    <!-- Activities with photos and videos -->
+    <section id="activities">
+      <h2>Activities</h2>
+      <div class="activities-grid">
+        <div class="card">
+          <img src="https://picsum.photos/400/250?random=1" alt="Sports Day">
+          <div class="card-body">
+            <h3>Sports Day</h3>
+            <p>Students participated in various sports events and competitions.</p>
+          </div>
+        </div>
+        <div class="card">
+          <video controls>
+            <source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+          </video>
+          <div class="card-body">
+            <h3>Science Fair</h3>
+            <p>Highlights from the annual science fair where students showcased projects.</p>
+          </div>
+        </div>
+        <div class="card">
+          <img src="https://picsum.photos/400/250?random=2" alt="Art Exhibition">
+          <div class="card-body">
+            <h3>Art Exhibition</h3>
+            <p>A display of creative artworks and crafts made by students.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Announcements with chart -->
+    <section id="announcements">
+      <h2>Announcements</h2>
+      <ul>
+        <li>School will close on <b>5, 6</b> , October for Thadingyut holiday, but G-12 students will stay at the hostel.</li>
+        <li>New library books have arrived – check them out!</li>
+        <li>Uniform inspections will be conducted every Monday.</li>
+      </ul>
+      <h3>Announcements Overview</h3>
+      <canvas id="announcementsChart"></canvas>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2025 Your School Name | All Rights Reserved</p>
+  </footer>
+
+  <script>
+    // Chart.js setup for announcements overview
+    const ctx = document.getElementById('announcementsChart').getContext('2d');
+    const announcementsChart = new Chart(ctx, {
+      type: 'pie',
+      data: {
+        labels: ['Holidays', 'Library', 'General'],
+        datasets: [{
+          data: [1, 1, 1],
+          backgroundColor: ['#3498db', '#2ecc71', '#f1c40f']
+        }]
+      },
+      options: {
+        responsive: true,
+        plugins: {
+          legend: { position: 'bottom' }
+        }
+      }
+    });
+  </script>
+</body>
+</html>
